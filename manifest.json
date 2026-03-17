@@ -1,0 +1,23 @@
+{
+  "manifest_version": 3,
+  "name": "LinkedIn Easy Apply Remover",
+  "version": "1.0",
+  "description": "Remove Easy Apply jobs from LinkedIn job search results",
+  "icons": {
+    "128": "icon.png"
+  },
+  "permissions": ["activeTab"],
+  "host_permissions": ["*://*.linkedin.com/*"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "Toggle Easy Apply Filter",
+    "default_icon": "icon.png"
+  },
+  "content_scripts": [
+    {
+      "matches": ["*://*.linkedin.com/jobs/*"],
+      "js": ["content.js"],
+      "run_at": "document_end"
+    }
+  ]
+}
